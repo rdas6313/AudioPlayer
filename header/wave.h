@@ -7,6 +7,10 @@
 #include<stdint.h>
 #include<stddef.h>
 
+typedef enum{
+    ERROR=0,OK=1
+} Status;
+
 typedef enum {
  PCM=1
 } AUDIO_FORMAT;
@@ -18,14 +22,14 @@ typedef enum {
 
 
 // Api functions for external use
-uint8_t isValidContainer(uint8_t* waveHeadPtr); // checks Riff and wave format
-AUDIO_FORMAT getAudioFormats(uint8_t* waveHeadPtr);
-uint32_t getSampleRate(uint8_t* waveHeadPtr);
-uint32_t getByteRate(uint8_t* waveHeadPtr);
-uint16_t getBlockAligned(uint8_t* waveHeadPtr);
-uint16_t getBitsPerSample(uint8_t* waveHeadPtr);
-uint32_t getAudioDataSize(uint8_t* waveHeadPtr);
-uint8_t* getAudioData(uint8_t* waveHeadPtr);
+Status getAudioFormats(uint8_t* waveHeadPtr,uint16_t* outAudioFormat);
+Status getSampleRate(uint8_t* waveHeadPtr,uint32_t* outSampleRate);
+Status getByteRate(uint8_t* waveHeadPtr,uint32_t* outByteRate);
+Status getBlockAligned(uint8_t* waveHeadPtr,uint16_t* outBlockAlign);
+Status getBitsPerSample(uint8_t* waveHeadPtr,uint16_t* outBitsPerSample);
+Status getAudioDataSize(uint8_t* waveHeadPtr,uint32_t* outDataSize);
+Status getAudioChannel(uint8_t* waveHeadPtr,uint16_t* outChannel);
+uint8_t* getAudioData(uint8_t* waveHeadPtr,uint8_t* status);
 
 
 #endif
