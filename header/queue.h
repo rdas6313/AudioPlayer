@@ -4,13 +4,8 @@
 #include <stdatomic.h>
 #include<stdint.h>
 
-#ifndef QUEUE_DATA_TYPE
-#define QUEUE_DATA_TYPE uint8_t
-#endif
-
-#ifndef QUEUE_MAX_SIZE
-#define QUEUE_MAX_SIZE 10
-#endif
+#define QUEUE_MAX_SIZE (1024 * 20) // 20 KB
+#define QUEUE_DATA_TYPE uint8_t 
 
 typedef enum {
     QUEUE_ERROR = 0,
