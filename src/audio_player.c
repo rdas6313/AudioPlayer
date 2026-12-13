@@ -156,10 +156,13 @@ int main(int argc, char* argv[])
     input_init();
     printf("Device Ready!\n");
 
+    uint32_t i = 0;
+    for(;i < audioData.size && queue.push(&queue,(uint8_t*)&audioData.data[i]) != QUEUE_ERROR; i++);
+
     printf("Playing Audio...\n");
     ma_device_start(&device);     // The device is sleeping by default so you'll need to start it manually.
     
-    uint32_t i = 0;
+    
     uint8_t running = 1;
     while(i < audioData.size && running == 1){
 
